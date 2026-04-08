@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>E-Modul IPA - Suhu, Kalor, dan Pemuaian</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f0f7ff;
+            color: #1a2c3e;
+            line-height: 1.5;
+        }
+
+        /* container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        /* header gradient */
+        .hero {
+            background: linear-gradient(135deg, #0b3b5f, #1b7e9f);
+            color: white;
+            padding: 2rem 2rem 1.5rem;
+            text-align: center;
+            border-bottom: 6px solid #ffb347;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .hero h3 {
+            font-weight: 400;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        /* nav tabs */
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: white;
+        }
+
+        .nav-tab {
+            padding: 1rem 1.2rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+            color: #2c5f8a;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-tab:hover {
+            background: #eef2ff;
+            border-bottom-color: #ffb347;
+        }
+
+        .nav-tab.active {
+            border-bottom-color: #1b7e9f;
+            color: #0b3b5f;
+            background: #ffffff;
+        }
+
+        /* content sections */
+        .section {
+            display: none;
+            padding: 2rem;
+            animation: fade 0.3s ease;
+        }
+
+        .section.active-section {
+            display: block;
+        }
+
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(8px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* card & styling */
+        h2 {
+            color: #0b5e7e;
+            border-left: 6px solid #ffb347;
+            padding-left: 1rem;
+            margin: 1.5rem 0 1rem;
+        }
+
+        h3 {
+            color: #1f6392;
+            margin: 1rem 0 0.5rem;
+        }
+
+        .card {
+            background: #fefcf5;
+            border-radius: 20px;
+            padding: 1.2rem;
+            margin: 1.2rem 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            border: 1px solid #e9edf2;
+        }
+
+        .info-box {
+            background: #e6f4ea;
+            border-left: 6px solid #2e7d32;
+            padding: 1rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+        }
+
+        .rumus {
+            background: #f1f5f9;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            display: inline-block;
+            margin: 0.5rem 0;
+        }
+
+        .btn-link {
+            display: inline-block;
+            background: #1b7e9f;
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            text-decoration: none;
+            margin: 0.5rem 0.2rem;
+            transition: 0.2s;
+        }
+
+        .btn-link:hover {
+            background: #0b5e7e;
+            transform: scale(1.02);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .concept-map {
+            background: #f9fafb;
+            border-radius: 28px;
+            padding: 1.5rem;
+            border: 1px solid #dce5ec;
+            margin: 1rem 0;
+        }
+
+        .concept-map ul {
+            list-style-type: none;
+            padding-left: 1rem;
+        }
+
+        .concept-map li {
+            margin: 0.5rem 0;
+            position: relative;
+            padding-left: 1.2rem;
+        }
+
+        .concept-map li::before {
+            content: "•";
+            color: #ffb347;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 0.75rem;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: #eef2ff;
+        }
+
+        footer {
+            background: #eef2fa;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.85rem;
+            border-top: 1px solid #dce5ec;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                margin: 0;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .section {
+                padding: 1.2rem;
+            }
+            .nav-tab {
+                padding: 0.7rem 1rem;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1>❄️ SUHU, KALOR, 🔥 DAN PEMUAIAN</h1>
+        <h3>E-Modul IPA Fase D – Kelas VII</h3>
+        <p>Model Pembelajaran Digital 5E + Google Classroom</p>
+        <p style="font-size:0.85rem; margin-top:0.5rem;">Disusun oleh Tim Penyusun | SMP Negeri Model</p>
+    </div>
+
+    <!-- navigasi tab -->
+    <div class="nav-tabs" id="navTabs">
+        <div class="nav-tab active" data-section="cover">📖 Cover</div>
+        <div class="nav-tab" data-section="kata">📝 Kata Pengantar</div>
+        <div class="nav-tab" data-section="petunjuk">🔧 Petunjuk</div>
+        <div class="nav-tab" data-section="peta">🗺️ Peta Konsep</div>
+        <div class="nav-tab" data-section="ki-kd">🎯 KI & KD</div>
+        <div class="nav-tab" data-section="tujuan">✅ Tujuan</div>
+        <div class="nav-tab" data-section="engage">💡 Engage</div>
+        <div class="nav-tab" data-section="explore">🔬 Explore</div>
+        <div class="nav-tab" data-section="explain">📘 Explain</div>
+        <div class="nav-tab" data-section="elaborate">⚙️ Elaborate</div>
+        <div class="nav-tab" data-section="evaluate">📊 Evaluate</div>
+    </div>
+
+    <!-- COVER -->
+    <div id="cover" class="section active-section">
+        <div style="text-align: center; margin: 1rem 0 2rem;">
+            <div style="font-size: 4rem;">🌡️ 🔥 ❄️</div>
+            <h2 style="border-left: none; font-size: 2rem;">SUHU, KALOR,<br>DAN PEMUAIAN DALAM KEHIDUPAN</h2>
+            <p style="margin-top:1rem;"><strong>E-Modul IPA Terpadu</strong><br>Fase D – Kelas VII SMP<br>Model 5E + Google Classroom</p>
+            <hr style="width:80px; margin:1rem auto; border:1px solid #ffb347;">
+            <p>Disusun oleh: ___________________<br>SMP ___________________________<br>Tahun Ajaran 2025/2026</p>
+        </div>
+    </div>
+
+    <!-- KATA PENGANTAR -->
+    <div id="kata" class="section">
+        <h2>Kata Pengantar</h2>
+        <p>Puji syukur ke hadirat Tuhan Yang Maha Esa karena e-modul <strong>“Suhu, Kalor, dan Pemuaian dalam Kehidupan”</strong> dapat diselesaikan. Modul ini sebagai bahan ajar pendukung IPA kelas VII dengan model <strong>Digital 5E</strong> (Engage, Explore, Explain, Elaborate, Evaluate) yang terintegrasi Google Classroom.</p>
+        <p>Pembelajaran IPA abad 21 menuntut kemampuan berpikir kritis, kolaboratif, dan literasi digital. Modul ini membimbing melalui simulasi virtual, eksperimen sederhana, proyek, dan asesmen online. Seluruh aktivitas terintegrasi dengan Google Classroom untuk memudahkan pengelolaan tugas dan diskusi.</p>
+        <p>Kami menyadari masih banyak kekurangan, kritik dan saran membangun sangat diharapkan. Semoga bermanfaat.</p>
+        <p style="margin-top:1rem;">Tim Penyusun<br>Jakarta, Maret 2025</p>
+    </div>
+
+    <!-- PETUNJUK -->
+    <div id="petunjuk" class="section">
+        <h2>Petunjuk Penggunaan E-Modul</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>📌 Alur 5E</h3>
+                <ul>
+                    <li><strong>Engage</strong> : Bangkitkan minat dengan fenomena.</li>
+                    <li><strong>Explore</strong> : Simulasi & praktikum.</li>
+                    <li><strong>Explain</strong> : Konsep & rumus.</li>
+                    <li><strong>Elaborate</strong> : Proyek & studi kasus.</li>
+                    <li><strong>Evaluate</strong> : Refleksi & kuis.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>💻 Cara Pakai</h3>
+                <ul>
+                    <li>Baca setiap halaman secara berurutan.</li>
+                    <li>Klik tautan biru untuk simulasi, video, atau Google Classroom.</li>
+                    <li>Kerjakan tugas dan kumpulkan via Google Classroom.</li>
+                    <li>Gunakan kolom komentar jika ada pertanyaan.</li>
+                </ul>
+                <div class="info-box">Kode Google Classroom: <strong>__________ (diisi guru)</strong></div>
+            </div>
+        </div>
+        <p><strong>Tips:</strong> Siapkan buku catatan, gunakan simulasi PhET untuk eksplorasi bebas, dan jangan ragu bertanya di Google Classroom.</p>
+    </div>
+
+    <!-- PETA KONSEP -->
+    <div id="peta" class="section">
+        <h2>🗺️ Peta Konsep</h2>
+        <div class="concept-map">
+            <h3 style="text-align:center; margin-top:0;">SUHU, KALOR, PEMUAIAN</h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between;">
+                <div style="flex:1; min-width: 180px;">
+                    <strong>🌡️ SUHU</strong>
+                    <ul>
+                        <li>Pengertian</li>
+                        <li>Termometer (C, R, F, K)</li>
+                        <li>Konversi suhu</li>
+                    </ul>
+                </div>
+                <div style="flex:1; min-width: 220px;">
+                    <strong>🔥 KALOR</strong>
+                    <ul>
+                        <li>Pengertian & Satuan (Joule, kal)</li>
+                        <li>Mengubah suhu: Q = m·c·ΔT</li>
+                        <li>Mengubah wujud: Q = m·L, Q = m·U</li>
+                        <li>Perpindahan: konduksi, konveksi, radiasi</li>
+                    </ul>
+                </div>
+                <div style="flex:1; min-width: 200px;">
+                    <strong>📏 PEMUAIAN</strong>
+                    <ul>
+                        <li>Penyebab: partikel bergerak cepat</li>
+                        <li>Panjang: ΔL = α·L₀·ΔT</li>
+                        <li>Luas: ΔA = β·A₀·ΔT</li>
+                        <li>Volume: ΔV = γ·V₀·ΔT</li>
+                        <li>Anomali air & penerapan (bimetal, rel, kabel)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <p>Peta ini menunjukkan hubungan tiga konsep utama yang akan dipelajari.</p>
+    </div>
+
+    <!-- KI & KD -->
+    <div id="ki-kd" class="section">
+        <h2>Kompetensi Inti & Kompetensi Dasar</h2>
+        <table>
+            <tr><th>KI</th><th>Deskripsi</th></tr>
+            <tr><td>KI 1</td><td>Menghargai ajaran agama yang dianutnya.</td></tr>
+            <tr><td>KI 2</td><td>Menunjukkan perilaku jujur, disiplin, tanggung jawab, peduli, santun.</td></tr>
+            <tr><td>KI 3</td><td>Memahami pengetahuan faktual, konseptual, prosedural dalam IPA.</td></tr>
+            <tr><td>KI 4</td><td>Mencoba, mengolah, dan menyaji dalam ranah konkret dan abstrak.</td></tr>
+        </table>
+        <h3>Kompetensi Dasar</h3>
+        <ul>
+            <li><strong>3.4</strong> Menganalisis konsep suhu, pemuaian, kalor, perpindahan kalor, dan penerapannya dalam kehidupan sehari-hari termasuk mekanisme menjaga kestabilan suhu tubuh.</li>
+            <li><strong>4.4</strong> Melakukan percobaan untuk menyelidiki pengaruh kalor terhadap suhu dan wujud benda serta perpindahan kalor.</li>
+        </ul>
+    </div>
+
+    <!-- TUJUAN PEMBELAJARAN -->
+    <div id="tujuan" class="section">
+        <h2>Tujuan Pembelajaran</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>Pengetahuan (KD 3.4)</h3>
+                <ul>
+                    <li>Menjelaskan pengertian suhu dan kalor.</li>
+                    <li>Mengkonversi skala suhu (C, R, F, K).</li>
+                    <li>Menganalisis pengaruh kalor terhadap suhu dan wujud.</li>
+                    <li>Menghitung kalor (Q = m·c·ΔT, Q = m·L, Q = m·U).</li>
+                    <li>Membedakan konduksi, konveksi, radiasi.</li>
+                    <li>Menghitung pemuaian panjang, luas, volume.</li>
+                    <li>Menganalisis penerapan pemuaian dalam kehidupan.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Keterampilan & Sikap</h3>
+                <ul>
+                    <li>Melakukan percobaan sederhana dan simulasi PhET.</li>
+                    <li>Menyusun laporan/video proyek termometer sederhana.</li>
+                    <li>Berkolaborasi dalam diskusi Google Classroom.</li>
+                    <li>Menunjukkan rasa ingin tahu, teliti, dan bertanggung jawab.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ENGAGE -->
+    <div id="engage" class="section">
+        <h2>💡 Tahap 1: Engage (Membangkitkan Minat)</h2>
+        <div class="card">
+            <h3>🔍 Fenomena Awal – Mengapa Mesin Mobil Bisa Panas?</h3>
+            <p>Pernahkah melihat mobil berhenti dengan uap mengepul dari kap mesin? <em>Overheat</em> terjadi karena suhu mesin meningkat drastis. Sistem pendingin tidak mampu membuang kalor berlebih. Fenomena ini terkait dengan konsep suhu, kalor, dan pemuaian.</p>
+            <div class="info-box">
+                <strong>Pertanyaan Pemantik:</strong><br>
+                1. Apa penyebab suhu mesin meningkat?<br>
+                2. Bagaimana cara mengukur suhu?<br>
+                3. Apa hubungan kalor dengan perubahan suhu?
+            </div>
+            <h3>📱 Aktivitas Google Classroom</h3>
+            <p>Kode kelas: <strong>__________</strong> (guru akan memberikan). Tonton video <em>“Mengapa Mesin Mobil Bisa Overheat?”</em> dan jawab pertanyaan di kolom komentar: <em>“Selain mesin mobil, sebutkan satu fenomena sehari-hari yang menunjukkan perpindahan panas!”</em></p>
+            <a href="#" class="btn-link">🔗 Buka Google Classroom (tautan kelas)</a>
+        </div>
+    </div>
+
+    <!-- EXPLORE -->
+    <div id="explore" class="section">
+        <h2>🔬 Tahap 2: Explore (Eksplorasi)</h2>
+        <div class="card">
+            <h3>🖥️ Simulasi Virtual PhET</h3>
+            <p>Buka simulasi <strong>Energy Forms and Changes</strong> dari University of Colorado. Panaskan balok besi dan es, amati perubahan suhu dan wujud.</p>
+            <a href="https://phet.colorado.edu/sims/html/energy-forms-and-changes/latest/energy-forms-and-changes_en.html" target="_blank" class="btn-link">🌡️ Buka Simulasi PhET</a>
+            <h3>📄 LKPD Digital (Google Docs)</h3>
+            <p>Kerjakan LKPD “Pengaruh Kalor terhadap Suhu dan Wujud Zat” yang dibagikan guru di Google Classroom. Catat hasil pengamatan dan jawab pertanyaan analisis.</p>
+            <h3>🧪 Praktikum Sederhana: Pemuaian Kawat</h3>
+            <p>Alat: kawat tipis, lilin, penggaris. Ukur panjang kawat sebelum dan sesudah dipanaskan. Dokumentasikan dan unggah foto ke Google Classroom.</p>
+        </div>
+    </div>
+
+    <!-- EXPLAIN -->
+    <div id="explain" class="section">
+        <h2>📘 Tahap 3: Explain (Penjelasan Konsep)</h2>
+        <div class="card">
+            <h3>🌡️ Suhu dan Termometer</h3>
+            <p>Suhu = derajat panas/dingin. Skala: Celcius, Reamur, Fahrenheit, Kelvin. Rumus konversi: \( C = \frac{5}{9}(F-32) \), \( K = C+273 \).</p>
+            <div class="rumus">Rumus Kalor: \( Q = m \cdot c \cdot \Delta T \)</div>
+            <div class="rumus">Kalor Lebur: \( Q = m \cdot L \) &nbsp;&nbsp; Kalor Uap: \( Q = m \cdot U \)</div>
+            <h3>📈 Pemuaian</h3>
+            <p>Pemuaian panjang: \( \Delta L = \alpha \cdot L_0 \cdot \Delta T \)</p>
+            <p>Pemuaian luas: \( \Delta A = \beta \cdot A_0 \cdot \Delta T \) (β = 2α)</p>
+            <p>Pemuaian volume: \( \Delta V = \gamma \cdot V_0 \cdot \Delta T \) (γ = 3α untuk padat)</p>
+            <p><strong>Anomali air:</strong> massa jenis maksimum pada 4°C, es terapung.</p>
+            <p>Contoh penerapan: bimetal, celah rel kereta, kabel listrik kendor.</p>
+            <a href="#" class="btn-link">📺 Video Penjelasan (Google Classroom)</a>
+        </div>
+    </div>
+
+    <!-- ELABORATE -->
+    <div id="elaborate" class="section">
+        <h2>⚙️ Tahap 4: Elaborate (Penerapan)</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>🏭 Proyek Mini: Termometer Sederhana</h3>
+                <p>Buat termometer dari botol, sedotan, dan air berwarna. Panaskan dan dinginkan, amati perubahan tinggi cairan. Buat video penjelasan (2-3 menit) dan unggah ke Google Classroom.</p>
+            </div>
+            <div class="card">
+                <h3>📖 Studi Kasus: Rel Kereta & Jembatan</h3>
+                <p>Mengapa rel kereta diberi celah? Jelaskan konsep pemuaian. Tulis analisis minimal 150 kata di Google Docs dan submit.</p>
+            </div>
+        </div>
+        <div class="card">
+            <h3>💬 Diskusi Kolaboratif</h3>
+            <p>Topik: <em>“Manfaat kalor dalam teknologi selain pemuaian”</em>. Diskusikan di Google Classroom (Question). Beri jawaban awal dan tanggapi minimal 2 teman.</p>
+        </div>
+    </div>
+
+    <!-- EVALUATE -->
+    <div id="evaluate" class="section">
+        <h2>📊 Tahap 5: Evaluate (Penilaian)</h2>
+        <div class="card">
+            <h3>📝 Refleksi Diri (Exit Ticket)</h3>
+            <p>Klik tautan Google Forms untuk merefleksikan pembelajaran: konsep sulit, motivasi, saran. <a href="#" class="btn-link">📋 Form Refleksi</a></p>
+            <h3>📌 Kuis Formatif (Google Forms)</h3>
+            <p>Soal pilihan ganda dan isian singkat tentang suhu, kalor, pemuaian. Dikerjakan dalam waktu 30 menit. Nilai otomatis.</p>
+            <a href="#" class="btn-link">📝 Mulai Kuis</a>
+            <h3>📁 Portofolio & Penilaian</h3>
+            <p>Rekap nilai: LKPD (15%), Proyek Termometer (25%), Studi Kasus (20%), Diskusi (10%), Kuis (30%). Kumpulkan semua tugas di folder Google Drive dan bagikan ke guru.</p>
+            <div class="info-box">🌟 Rubrik penilaian proyek & diskusi tersedia di lampiran e-modul.</div>
+        </div>
+    </div>
+
+    <footer>
+        <p>E-Modul IPA Kelas VII – Berbasis 5E + Google Classroom | Sumber: PhET, Kemdikbud, dan pengembangan mandiri.</p>
+        <p>Selamat belajar & jadilah ilmuwan cilik! 🌟</p>
+    </footer>
+</div>
+
+<script>
+    // Tab switching
+    const tabs = document.querySelectorAll('.nav-tab');
+    const sections = document.querySelectorAll('.section');
+
+    function switchSection(sectionId) {
+        sections.forEach(sec => sec.classList.remove('active-section'));
+        document.getElementById(sectionId).classList.add('active-section');
+        tabs.forEach(tab => tab.classList.remove('active'));
+        const activeTab = Array.from(tabs).find(tab => tab.dataset.section === sectionId);
+        if(activeTab) activeTab.classList.add('active');
+    }
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            const sectionId = tab.dataset.section;
+            switchSection(sectionId);
+        });
+    });
+
+    // Optional: direct hash navigation
+    if(window.location.hash) {
+        const hash = window.location.hash.substring(1);
+        const validSections = Array.from(sections).map(sec => sec.id);
+        if(validSections.includes(hash)) switchSection(hash);
+    }
+</script>
+</body>
+</html>

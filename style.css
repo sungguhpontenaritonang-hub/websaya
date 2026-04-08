@@ -1,0 +1,31 @@
+<html>
+<head>
+    <title>Form Sederhana</title>
+    <link rel="stylesheet" href="form.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Form Data Diri</h2>
+        <label for="nama">Nama:</label>
+        <input type="text" id="nama" placeholder="Masukkan nama Anda">
+        <label>Jenis Kelamin:</label>
+        <div class="radio-group">
+            <label>
+                <input type="radio" name="gender" value="Laki-laki"> Laki-laki
+            </label>
+            <label>
+                <input type="radio" name="gender" value="Perempuan"> Perempuan
+            </label>
+        </div>
+        <label>
+            <input type="checkbox" id="setuju"> Saya setuju dengan syarat dan ketentuan
+        </label>
+        <button id="tampilkanBtn">Tampilkan Data</button>
+        <div class="result" id="hasil">
+            Data akan muncul di sini...
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
